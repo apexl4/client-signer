@@ -8,7 +8,7 @@ Auditable client-side wallet connection, EIP-712 session key authorization, and 
 2. **Browser-Isolated L1 Agent Keys (`ApproveAgent`):** When 1-click execution is armed, a fresh ephemeral keypair is generated locally via `viem/accounts` (`generatePrivateKey()`) and stored exclusively in your browser `localStorage` (`apexl4_agent_pk_v1_<address>`). The private key is never transmitted to `apexl4.trade` servers.
 3. **Zero Withdrawal Capability by Protocol Design:** Under Hyperliquid L1 consensus rules, an authorized `ApproveAgent` sub-key can only submit and cancel orders. It is cryptographically rejected by L1 validators for `withdraw3`, `usdSend`, or `spotSend`.
 4. **Direct Browser-to-L1 Order Routing:** All `/info` and `/exchange` requests are sent directly from the user's browser to `https://api.hyperliquid.xyz` using `@nktkas/hyperliquid` and `viem`.
-5. **Transparent Protocol Builder Fee (`ApproveBuilderFee`):** Builder fee authorization is explicitly capped in cleartext via EIP-712 typed data (`0.00%` during Genesis, max `0.05%` / `5 bps` standard) and settled natively by Hyperliquid L1.
+5. **Transparent Protocol Builder Fee (`ApproveBuilderFee`):** Builder fee authorization is explicitly capped in cleartext via EIP-712 typed data at `0.05%` (`5.0 bps`, builder `0x2336f2c972B41e12a76C2044d1B49C1f8d225117`) and settled natively by Hyperliquid L1.
 
 ## How to Verify Live in Browser DevTools
 
